@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truyền thống và Nghệ thuật Đánh Giặc Giữ Nước</title>
+    
+    <style>
+        /* CSS CODE BẮT ĐẦU TẠI ĐÂY */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4; /* Nền xám nhạt */
+            min-height: 100vh; 
+            position: relative; 
+        }
+
+        /* Áp dụng Transition chung cho các phần tử fade */
+        .fade-element, .screen-container, .page-content {
+            opacity: 1;
+            transition: opacity 1.0s ease-in-out; 
+            box-sizing: border-box;
+        }
+
+        /* ------------------------------------------------ */
+        /* CẤU TRÚC CONTAINER TỔNG */
+        /* ------------------------------------------------ */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .hidden {
+            opacity: 0 !important;
+        }
+        
+        .no-display {
+            display: none !important;
+        }
+
+        /* ------------------------------------------------ */
+        /* THIẾT KẾ MÀN HÌNH HOME (CĂN GIỮA DỌC) */
+        /* ------------------------------------------------ */
+        #screen-home-view {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            text-align: center;
+        }
+
+        .main-title h1 {
+            font-size: 2.5em;
+            color: #333;
+            padding: 20px 0 0; 
+            margin-bottom: 0; 
+            background-color: transparent; 
+        }
+
+        /* Nút chuyển trang ban đầu */
+        #show-main-frames-btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+        
+        /* ------------------------------------------------ */
+        /* MÀN HÌNH MENU VÀ CÁC TRANG CON */
+        /* ------------------------------------------------ */
+
+        #screen-wrapper {
+            position: absolute; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100%; 
+            pointer-events: none; 
+            z-index: 5;
+        }
+
+        .screen-container:not(.hidden), .page-content:not(.hidden) {
+            pointer-events: auto !important;
+        }
+
+        .screen-container, .page-content {
+            position: absolute; 
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: auto; 
+            min-height: 100%;
+            padding: 0 15px; 
+            background-color: transparent; 
+            display: block; 
+        }
+
+        /* MÀN HÌNH MENU */
+        #screen-menu {
+            padding-top: 60px; 
+            text-align: center;
+        }
+        .main-menu-frames {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto 0;
+        }
+        
+        /* BỎ KHUNG TRẮNG (MENU VÀ SUB FRAMES) */
+        .main-frame-link {
+            flex: 1;
+            background-color: #e3e3e3; 
+            border: 1px solid #c0c0c0; 
+            border-radius: 8px;
+            padding: 40px 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* Nội dung chi tiết */
+        .page-content {
+            padding: 60px 15px 30px; 
+            text-align: left;
+        }
+        
+        .sub-frame-link {
+            padding: 15px;
+            border: 1px solid #c0c0c0; 
+            border-radius: 5px;
+            background-color: #e3e3e3; 
+            cursor: pointer;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        
+        /* ------------------------------------------------ */
+        /* STYLE CHO HÌNH ẢNH (2 ẢNH CẠNH NHAU) */
+        /* ------------------------------------------------ */
+        .image-row {
+            display: flex;
+            gap: 15px; /* Khoảng cách giữa 2 ảnh */
+            margin: 20px 0;
+        }
+
+        .image-col {
+            flex: 1; /* Chiếm 50% không gian */
+        }
+
+        .content-image {
+            display: block;
+            width: 100%; /* Đảm bảo ảnh chiếm hết cột */
+            height: auto;
+            border-radius: 5px; 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ------------------------------------------------ */
+        /* ICON QUAY LẠI */
+        /* ------------------------------------------------ */
+        .back-icon {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #007bff;
+            z-index: 20; 
+            transition: color 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-menu-frames {
+                flex-direction: column;
+                max-width: 400px;
+            }
+            .main-title h1 {
+                font-size: 1.8em;
+            }
+            .back-icon {
+                top: 10px;
+                left: 10px;
+                font-size: 1.5em;
+            }
+            .image-row {
+                flex-direction: column; /* Trên di động, ảnh xếp dọc */
+            }
+        }
+        
+        /* CSS CODE KẾT THÚC TẠI ĐÂY */
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="screen-home-view" class="fade-element">
+            <header class="main-title">
+                <h1>TRUYỀN THỐNG VÀ NGHỆ THUẬT ĐÁNH GIẶC GIỮ NƯỚC CỦA ĐỊA PHƯƠNG</h1>
+            </header>
+            <button id="show-main-frames-btn">BẤM VÀO ĐỂ XEM</button>
+        </div>
+
+        <div id="screen-wrapper" class="hidden no-display">
+        
+            <div id="screen-home" class="screen-container no-display hidden"></div>
+            
+            <div id="screen-menu" class="screen-container hidden no-display">
+                <span class="back-icon" data-target="screen-home">
+                    &larr; 
+                </span>
+                <div class="main-menu-frames">
+                    <div class="main-frame-link" data-target="page-thanh-phan">
+                        <h2>Thành Phần của lực lượng vũ trang địa phương</h2>
+                    </div>
+                    <div class="main-frame-link" data-target="page-truyen-thong">
+                        <h2>Một số nét chính về truyền thống và nghệ thuật quân sự của lực lượng vũ trang địa phương</h2>
+                    </div>
+                    <div class="main-frame-link" data-target="page-trach-nhiem">
+                        <h2>Trách nhiệm xây dựng, bảo vệ, gìn giữ và phát huy truyền thống của lực lượng vũ trang địa phương</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-thanh-phan" class="page-content hidden no-display">
+                <span class="back-icon" data-target="screen-menu">
+                    &larr;
+                </span>
+                <h1>Thành Phần của lực lượng vũ trang địa phương</h1>
+                <p>Lực lượng vũ trang địa phương gồm: Bộ đội địa phương; Bộ đội biên phòng (đối với địa phương có biên giới quốc gia); Lực lượng dự bị động viên; Dân quân tự vệ; Công an cấp tỉnh, Công an cấp huyện, Công an cấp xã.</p>
+                <hr>
+                <div id="content-thanh-phan-detail">
+                    <div class="sub-frame-link" data-target="page-bodoildp"><h3>Bộ đội địa phương</h3></div>
+                    <div class="sub-frame-link" data-target="page-bodoibp"><h3>Bộ đội biên phòng</h3></div>
+                    <div class="sub-frame-link" data-target="page-dubidongvien"><h3>Lực lượng dự bị động viên</h3></div>
+                    <div class="sub-frame-link" data-target="page-danquan"><h3>Dân quân tự vệ</h3></div>
+                </div>
+            </div>
+
+            <div id="page-truyen-thong" class="page-content hidden no-display">
+                <span class="back-icon" data-target="screen-menu">&larr;</span>
+                <h1>Một số nét chính về truyền thống và nghệ thuật quân sự của lực lượng vũ trang địa phương</h1>
+                <p>*(Hãy điền nội dung chi tiết về truyền thống và nghệ thuật quân sự của địa phương bạn vào đây.)*</p>
+            </div>
+            
+            <div id="page-trach-nhiem" class="page-content hidden no-display">
+                <span class="back-icon" data-target="screen-menu">&larr;</span>
+                <h1>Trách nhiệm xây dựng, bảo vệ, gìn giữ và phát huy truyền thống của lực lượng vũ trang địa phương</h1>
+                <p>*(Hãy điền nội dung về trách nhiệm xây dựng và phát huy truyền thống vào đây.)*</p>
+            </div>
+
+
+            <div id="page-bodoildp" class="page-content sub-page-detail hidden no-display">
+                <span class="back-icon" data-target="page-thanh-phan">
+                    &larr;
+                </span>
+                <h2>Bộ đội địa phương</h2>
+                
+                <p>Bộ đội địa phương là một bộ phận của **Quân đội nhân dân**, được tổ chức ở cấp tỉnh, thành phố trực thuộc Trung ương và cấp quận, huyện, thị xã. Việc tổ chức phù hợp với điều kiện, đặc điểm, nhiệm vụ quốc phòng – an ninh của từng địa phương.</p>
+                
+                <div class="image-row">
+                    <div class="image-col">
+                        <img src="bodoildp_img_1.jpg" alt="Bộ đội địa phương ảnh 1" class="content-image">
+                    </div>
+                    <div class="image-col">
+                        <img src="bodoildp_img_2.jpg" alt="Bộ đội địa phương ảnh 2" class="content-image">
+                    </div>
+                </div>
+                
+                <ul>
+                    <li>Phối hợp với Công an nhân dân, Dân quân tự vệ và Bộ đội Biên phòng để bảo vệ an ninh, trật tự, an toàn xã hội trong thời bình.</li>
+                    <li>Là lực lượng nòng cốt, cùng toàn dân đánh giặc khi xảy ra chiến tranh.</li>
+                </ul>
+            </div>
+
+            <div id="page-bodoibp" class="page-content sub-page-detail hidden no-display">
+                <span class="back-icon" data-target="page-thanh-phan">
+                    &larr;
+                </span>
+                <h2>Bộ đội biên phòng</h2>
+                
+                <p>Bộ đội Biên phòng là lực lượng vũ trang nhân dân, thuộc **Quân đội nhân dân**, giữ vai trò nòng cốt, chuyên trách quản lý và bảo vệ biên giới quốc gia, khu vực biên giới.</p>
+                
+                <div class="image-row">
+                    <div class="image-col">
+                        <img src="bodoibp_img_1.jpg" alt="Bộ đội biên phòng ảnh 1" class="content-image">
+                    </div>
+                    <div class="image-col">
+                        <img src="bodoibp_img_2.jpg" alt="Bộ đội biên phòng ảnh 2" class="content-image">
+                    </div>
+                </div>
+
+                <ul>
+                    <li>Quản lý, bảo vệ biên giới quốc gia, hệ thống mốc quốc giới, công trình biên giới và cửa khẩu.</li>
+                    <li>Giữ gìn an ninh, trật tự, an toàn xã hội ở khu vực biên giới và cửa khẩu.</li>
+                    <li>Kiểm soát xuất nhập cảnh và hoạt động qua lại biên giới.</li>
+                    <li>Sẵn sàng chiến đấu chống xung đột vũ trang, chiến tranh xâm lược ở khu vực biên giới.</li>
+                    <li>Tham gia thực hiện chính sách dân tộc, tôn giáo; phòng chống, khắc phục thiên tai, dịch bệnh; tìm kiếm cứu nạn, cứu hộ tại khu vực biên giới.</li>
+                </ul>
+            </div>
+
+            <div id="page-dubidongvien" class="page-content sub-page-detail hidden no-display">
+                <span class="back-icon" data-target="page-thanh-phan">
+                    &larr;
+                </span>
+                <h2>Lực lượng dự bị động viên</h2>
+                
+                <p>Gồm **quân nhân dự bị** và **phương tiện kỹ thuật dự bị**, được đăng ký, quản lý và tổ chức thành các đơn vị sẵn sàng bổ sung cho lực lượng thường trực của Quân đội nhân dân.</p>
+                
+                <div class="image-row">
+                    <div class="image-col">
+                        <img src="dubidongvien_img_1.jpg" alt="Dự bị động viên ảnh 1" class="content-image">
+                    </div>
+                    <div class="image-col">
+                        <img src="dubidongvien_img_2.jpg" alt="Dự bị động viên ảnh 2" class="content-image">
+                    </div>
+                </div>
+
+                <p>Lực lượng này sẽ được huy động khi có lệnh **tổng động viên, động viên cục bộ**, thi hành lệnh **thiết quân luật** hoặc khi an ninh quốc gia, trật tự an toàn xã hội bị đe dọa.</p>
+            </div>
+
+            <div id="page-danquan" class="page-content sub-page-detail hidden no-display">
+                <span class="back-icon" data-target="page-thanh-phan">
+                    &larr;
+                </span>
+                <h2>Dân quân tự vệ</h2>
+                
+                <p>**Dân quân tự vệ** là lực lượng vũ trang quần chúng không thoát ly sản xuất và công tác. Lực lượng này được tổ chức tại địa phương gọi là **dân quân**, còn tổ chức tại các cơ quan nhà nước, tổ chức chính trị, đơn vị sự nghiệp, tổ chức kinh tế gọi là **tự vệ**.</p>
+                
+                <div class="image-row">
+                    <div class="image-col">
+                        <img src="danquan_img_1.jpg" alt="Dân quân tự vệ ảnh 1" class="content-image">
+                    </div>
+                    <div class="image-col">
+                        <img src="danquan_img_2.jpg" alt="Dân quân tự vệ ảnh 2" class="content-image">
+                    </div>
+                </div>
+
+                <p>Nhiệm vụ chính của dân quân tự vệ là sẵn sàng chiến đấu, phục vụ chiến đấu bảo vệ địa phương, chủ quyền và an ninh biên giới, biển, đảo, vùng trời; tham gia huấn luyện, giáo dục chính trị – pháp luật; diễn tập và thực hiện nhiệm vụ phòng chống, khắc phục thiên tai, thảm họa, dịch bệnh, cháy nổ; tìm kiếm cứu hộ, cứu nạn; bảo vệ rừng và môi trường.</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        /* JAVASCRIPT CODE BẮT ĐẦU TẠI ĐÂY (Giữ nguyên) */
+        document.addEventListener('DOMContentLoaded', () => {
+            const screenHomeView = document.getElementById('screen-home-view');
+            const screenWrapper = document.getElementById('screen-wrapper'); 
+            const showButton = document.getElementById('show-main-frames-btn');
+            
+            const mainFrameLinks = document.querySelectorAll('.main-frame-link');
+            const subFrameLinks = document.querySelectorAll('.sub-frame-link');
+            const backIcons = document.querySelectorAll('.back-icon'); 
+            
+            const allPages = document.querySelectorAll('#screen-wrapper .screen-container, #screen-wrapper .page-content');
+
+            const FADE_DURATION = 1000; // 1 giây
+
+            // Hàm ẩn phần tử với hiệu ứng fade-out
+            function fadeOut(element) {
+                element.classList.add('hidden');
+                setTimeout(() => {
+                    element.classList.add('no-display');
+                }, FADE_DURATION);
+            }
+
+            // Hàm hiện phần tử với hiệu ứng fade-in
+            function fadeIn(element) {
+                element.classList.remove('no-display');
+                setTimeout(() => {
+                    element.classList.remove('hidden');
+                }, 10); 
+            }
+
+            // Hàm chuyển màn hình
+            function switchScreen(targetScreenId) {
+                const targetElement = document.getElementById(targetScreenId);
+
+                allPages.forEach(el => {
+                    fadeOut(el);
+                });
+                
+                if (targetScreenId !== 'screen-home') {
+                    fadeOut(screenHomeView);
+                    fadeIn(screenWrapper); 
+                } else if (targetScreenId === 'screen-home') {
+                    fadeIn(screenHomeView);
+                    fadeOut(screenWrapper);
+                }
+                
+                setTimeout(() => {
+                    if (targetElement) { 
+                       fadeIn(targetElement);
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, FADE_DURATION);
+            }
+
+            // 1. Xử lý nút "BẤM VÀO ĐỂ XEM" (Home -> Menu)
+            showButton.addEventListener('click', () => {
+                switchScreen('screen-menu');
+            });
+
+            // 2. Xử lý click vào 3 khung lớn (Menu -> Trang chi tiết)
+            mainFrameLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetPageId = link.getAttribute('data-target');
+                    switchScreen(targetPageId);
+                });
+            });
+
+            // 3. Xử lý click vào các mục nhỏ trong trang Thành phần (Thành phần -> Trang con)
+            subFrameLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetPageId = link.getAttribute('data-target');
+                    switchScreen(targetPageId);
+                });
+            });
+
+            // 4. Xử lý ICON "Quay lại"
+            backIcons.forEach(icon => {
+                icon.addEventListener('click', () => {
+                    const targetScreenId = icon.getAttribute('data-target');
+                    switchScreen(targetScreenId);
+                });
+            });
+            
+        });
+        /* JAVASCRIPT CODE KẾT THÚC TẠI ĐÂY */
+    </script>
+</body>
+</html>
